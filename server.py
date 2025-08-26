@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
@@ -76,6 +76,24 @@ def get_products():
 @app.get("/api/product/count")
 def get_product_count():
     return {"count": len(products)}
+
+
+students = [
+    {"id": 1, "name": "Bruce", "age": 54, "email": "batman@gmail.com"},
+    {"id": 2, "name": "Pam", "age": 29, "email": "pam@gmail.com"},
+]
+
+
+@app.get("/students")
+def get_students():
+    return students
+
+
+@app.post("/students")
+def add_student():
+    data = request.json
+    students.append(data)
+    return "Student added"
 
 
 app.run(debug=True)
