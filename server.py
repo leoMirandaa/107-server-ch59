@@ -3,22 +3,26 @@ from flask import Flask
 app = Flask(__name__)
 
 
+# http://127.0.0.1:5000/
 @app.route("/", methods=["GET"])
 def hello_world():
     return "<p>Hello World, Ch59!</p>"
 
 
+# http://127.0.0.1:5000/cohort59
 @app.route("/cohort59")
 def hi():
     return "<h1>Hello Cohort#59</h1>"
 
 
+# http://127.0.0.1:5000/home
 @app.get("/home")
 def home():
     print("Home endpoint accessed")
     return "Welcome to the home page!"
 
 
+# http://127.0.0.1:5000/api/students
 @app.get("/api/students")
 def students():
     print("Students endpoint accessed")
@@ -37,11 +41,13 @@ def students():
 
 
 # Path Parameter
+# http://127.0.0.1:5000/greet/<string:name>
 @app.get("/greet/<string:name>")
 def greet(name):
     return f"Hello {name}"
 
 
+# http://127.0.0.1:5000/contact
 @app.get("/contact")
 def contact_api():
     print("Contact API endpoint accessed")
@@ -49,4 +55,28 @@ def contact_api():
     return user
 
 
+# Assignment#1
+#  Show a webpage on /about
+# http://127.0.0.1:5000/about
+@app.get("/about")
+def about_me():
+    return "<h1> About me page </h1>"
+
+
+products = ["Laptop", "Mouse", "Keyboard"]
+
+
+# http://127.0.0.1:5000/api/product
+@app.get("/api/product")
+def get_products():
+    return products
+
+
+# http://127.0.0.1:5000/api/product/count
+@app.get("/api/product/count")
+def get_product_count():
+    return {"count": len(products)}
+
+
 app.run(debug=True)
+# app.run(debug=True, port=5555)
